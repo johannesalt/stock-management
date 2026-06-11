@@ -1,0 +1,42 @@
+﻿@page "/customers"
+@page "/kunden"
+@rendermode InteractiveServer
+@using Microsoft.Extensions.Localization
+@using StockManagement.Components.Components
+@using StockManagement.Resources
+@inherits BaseComponent
+@inject IStringLocalizer<Strings> Localizer
+@inject IStringLocalizer<Strings> URLs
+
+<PageTitle>@Localizer["Customers"]</PageTitle>
+
+<nav aria-label="breadcrumb" class="mb-4">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item">
+            <a href="/">@Localizer["Home"]</a>
+        </li>
+        <li class="breadcrumb-item active">@Localizer["Customers"]</li>
+    </ol>
+</nav>
+
+<div class="table-responsive">
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>@Localizer["CustomerId"]</th>
+                <th>@Localizer["CustomerName"]</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (Data.Models.Customer customer in Customers)
+            {
+                <CustomerRow Customer="customer" />
+            }
+
+            <AddCustomer Added="ReloadAsync" />
+        </tbody>
+    </table>
+</div>
+
+<Pagination GoToPage="GoToPageAsync" Pages="Pages" />

@@ -1,0 +1,35 @@
+﻿@page "/stockManagement"
+@page "/lagerverwaltung"
+@rendermode InteractiveServer
+@using Microsoft.Extensions.Localization
+@using StockManagement.Components.Components
+@using StockManagement.Resources
+@inherits BaseComponent
+@inject IStringLocalizer<Strings> Localizer
+
+<PageTitle>@Localizer["StockManagement"]</PageTitle>
+
+<nav aria-label="breadcrumb" class="mb-4">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item">
+            <a href="/">@Localizer["Home"]</a>
+        </li>
+        <li class="breadcrumb-item active">@Localizer["StockManagement"]</li>
+    </ol>
+</nav>
+
+<div class="row row-cols-1 row-cols-md-1 row-cols-lg-2 row-cols-xl-3 row-cols-xxl-4">
+    @foreach (Data.Models.StockKeepingUnit stockKeepingUnit in StockKeepingUnits)
+    {
+        <StockKeepingUnit Item="stockKeepingUnit" Materials="Materials" />
+    }
+
+
+    <div class="col mb-4">
+        <div class="card h-100">
+            <button @onclick="AddAsync" class="btn h-100" type="button">
+                <span class="bi bi-plus"></span>
+            </button>
+        </div>
+    </div>
+</div>

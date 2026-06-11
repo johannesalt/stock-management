@@ -1,0 +1,60 @@
+﻿@page "/auftraege"
+@page "/orders"
+@rendermode InteractiveServer
+@using Microsoft.Extensions.Localization;
+@using StockManagement.Components.Components
+@using StockManagement.Resources;
+@using StockManagement.Data.Models;
+@inherits BaseComponent
+@inject IStringLocalizer<Strings> Localizer
+
+<PageTitle>@Localizer["Orders"]</PageTitle>
+
+<nav aria-label="breadcrumb" class="mb-4">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item">
+            <a href="/">@Localizer["Home"]</a>
+        </li>
+        <li class="breadcrumb-item active">@Localizer["Orders"]</li>
+    </ol>
+</nav>
+
+<div class="d-flex justify-content-end mb-2">
+    <button @onclick="Create" class="btn btn-primary" type="button">
+        @Localizer["CreateOrder"]
+    </button>
+</div>
+
+<div class="table-responsive">
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>@Localizer["Id"]</th>
+                <th>@Localizer["CreatedOn"]</th>
+                <th>@Localizer["Customer"]</th>
+                <th>@Localizer["Priority"]</th>
+                <th>@Localizer["Status"]</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (Order order in Orders)
+            {
+                <tr>
+                    <td class="align-middle text-end">@order.Id</td>
+                    <td class="align-middle">@order.CreatedOn.ToString("g")</td>
+                    <td class="align-middle">@GetCustomerName(order.CustomerId)</td>
+                    <td class="align-middle">@order.Priority</td>
+                    <td class="align-middle @GetCssClass(order.Status)">@GetStatusText(order.Status)</td>
+                    <td class="align-middle text-end">
+                        <button @onclick="() => View(order.Id)" class="btn" type="button">
+                            <span class="bi bi-eye"></span>
+                        </button>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+<Pagination GoToPage="GoToPageAsync" Pages="Pages" />

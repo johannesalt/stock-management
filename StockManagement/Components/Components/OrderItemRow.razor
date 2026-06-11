@@ -1,0 +1,25 @@
+﻿@rendermode InteractiveServer
+@using Microsoft.Extensions.Localization;
+@using StockManagement.Resources;
+@inject IStringLocalizer<Strings> Localizer
+@inherits Editor
+
+<tr class="align-middle">
+    <td>@ItemNumber</td>
+    <td>@CreatedOn?.ToString("g")</td>
+    <td>@MaterialName</td>
+    <td class="text-end">
+        @Quantity?.ToString("N2")
+    </td>
+    <td class="@GetCssClass()">@GetStatusText()</td>
+    <td>
+        <div class="align-items-center d-flex justify-content-end">
+            @if (CanCancel)
+            {
+                <button @onclick="CancelAsync" class="btn" type="button">
+                    <span class="bi bi-x"></span>
+                </button>
+            }
+        </div>
+    </td>
+</tr>

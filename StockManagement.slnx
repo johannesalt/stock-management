@@ -1,0 +1,8 @@
+<Solution>
+  <Project Path="StockManagement.Data/StockManagement.Data.csproj" />
+  <Project Path="StockManagement.Repositories.Test/StockManagement.Repositories.Test.csproj" />
+  <Project Path="StockManagement.Repositories/StockManagement.Repositories.csproj" />
+  <Project Path="StockManagement.Services.Test/StockManagement.Services.Test.csproj" Id="532e0676-b23a-4ca8-bc15-048867740c4d" />
+  <Project Path="StockManagement.Services/StockManagement.Services.csproj" />
+  <Project Path="StockManagement/StockManagement.csproj" />
+</Solution>

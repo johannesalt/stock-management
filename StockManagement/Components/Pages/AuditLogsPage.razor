@@ -1,0 +1,81 @@
+﻿@page "/logs"
+@rendermode InteractiveServer
+@using Microsoft.EntityFrameworkCore
+@using Microsoft.Extensions.Localization
+@using StockManagement.Components.Components
+@using StockManagement.Resources
+@using StockManagement.Data.Models;
+@inherits BaseComponent
+@inject IStringLocalizer<Strings> Localizer
+@inject IStringLocalizer<URLs> Urls
+
+<PageTitle>@Localizer["AuditLog"]</PageTitle>
+
+<nav aria-label="breadcrumb" class="mb-4">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item">
+            <a href="/">@Localizer["Home"]</a>
+        </li>
+        <li class="breadcrumb-item active">@Localizer["AuditLog"]</li>
+    </ol>
+</nav>
+
+<div class="table-responsive">
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>@Localizer["Id"]</th>
+                <th>@Localizer["ChangeType"]</th>
+                <th>@Localizer["Timestamp"]</th>
+                <th>@Localizer["EntityName"]</th>
+                <th>@Localizer["EntityId"]</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (AuditLog auditLog in AuditLogs)
+            {
+                <tr>
+                    <td class="text-end">@auditLog.Id</td>
+                    <td>
+                        @switch (auditLog.ChangeType)
+                        {
+                            case EntityState.Added:
+                                <span class="badge bg-success text-bg-success">@auditLog.ChangeType</span>
+                                break;
+
+                            case EntityState.Modified:
+                                <span class="badge bg-primary text-bg-primary">@auditLog.ChangeType</span>
+                                break;
+
+                            case EntityState.Deleted:
+                                <span class="badge bg-warning text-bg-warning">@auditLog.ChangeType</span>
+                                break;
+                        }
+                    </td>
+                    <td>@auditLog.Timestamp.ToLocalTime().ToString("G")</td>
+                    <td>@auditLog.EntityName</td>
+                    <td>
+                        <code class="language-json">@auditLog.EntityId</code>
+                    </td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td></td>
+                    <td colspan="2">
+                        <pre>   
+                            <code class="language-json">@auditLog.OldValues</code>
+                        </pre>
+                    </td>
+                    <td colspan="2">
+                        <pre>   
+                            <code class="language-json">@auditLog.NewValues</code>
+                        </pre>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+<Pagination GoToPage="GoToPageAsync" Pages="Pages" />

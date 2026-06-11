@@ -1,0 +1,96 @@
+﻿@page "/auftrag/neu";
+@page "/auftrag/{Id:int}";
+@page "/order/new";
+@page "/order/{Id:int}";
+@rendermode InteractiveServer
+@using Microsoft.Extensions.Localization;
+@using StockManagement.Components.Components
+@using StockManagement.Data.Models;
+@using StockManagement.Data.Models.Enums;
+@using StockManagement.Resources;
+@inject IStringLocalizer<Strings> Localizer
+@inject IStringLocalizer<URLs> Urls
+@inherits Editor
+
+<PageTitle>@Localizer["Order"] @Id</PageTitle>
+
+<nav aria-label="breadcrumb" class="mb-4">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item">
+            <a href="/">@Localizer["Home"]</a>
+        </li>
+        <li class="breadcrumb-item">
+            <a href="@Urls["Orders"]">@Localizer["Orders"]</a>
+        </li>
+        <li class="breadcrumb-item active">@Localizer["Order"] @Id</li>
+    </ol>
+</nav>
+
+<div class="align-items-center d-flex justify-content-end mb-4">
+    @if (IsReadyForDelivery())
+    {
+        <button @onclick="CompleteAsync" class="btn btn-success ms-2" type="submit">@Localizer["CompleteDelivery"]</button>
+    }
+    @if (!IsCanceled() && !IsCompleted())
+    {
+        <button @onclick="CancelAsync" class="btn btn-danger ms-2" type="submit">@Localizer["CancelOrder"]</button>
+    }
+</div>
+
+<div class="row row-cols-1 row-cols-md-2">
+    <div class="col mb-2">
+        <label class="form-label" for="id">@Localizer["Id"]</label>
+        <input @bind="Id" class="form-control text-end @GetFieldCssClass(() => Id)" id="id" disabled type="number" />
+    </div>
+
+    <div class="col mb-2">
+        <label class="form-label" for="priority">@Localizer["Priority"]</label>
+        <select @bind="Priority" class="form-select @GetFieldCssClass(() => Priority)" id="priority" disabled="@(IsCanceled() || IsCompleted())">
+            <option></option>
+            @foreach (Priority p in Priorities)
+            {
+                <option value="@p">@p.ToString()</option>
+            }
+        </select>
+    </div>
+
+    <div class="col mb-2">
+        <label class="form-label" for="customer">@Localizer["Customer"]</label>
+        <select @bind="CustomerId" class="form-select @GetFieldCssClass(() => CustomerId)" id="customerId" disabled="@(IsCanceled() || IsCompleted())">
+            <option></option>
+            @foreach (Customer customer in Customers)
+            {
+                <option value="@customer.Id">@customer.Name</option>
+            }
+        </select>
+    </div>
+
+    <div class="col mb-2">
+        <label class="form-label" for="status">@Localizer["Status"]</label>
+        <input class="form-control @GetFieldCssClass(() => Status) @GetCssClass()" id="status" disabled type="text" value="@GetStatusText()" />
+    </div>
+
+    <div class="col mb-2">
+        <div class="mb-2 form-check">
+            <label class="form-check-label" for="locked">@Localizer["CompleteDeliveryRequired"]</label>
+            <input @bind="CompleteDeliveryRequired" class="form-check-input" disabled="@(IsCanceled() || IsCompleted())" id="locked" type="checkbox">
+        </div>
+    </div>
+</div>
+
+<div class="align-items-center d-flex justify-content-end mt-2">
+    @if (!IsCanceled() && !IsCompleted())
+    {
+        <button @onclick="SaveAsync" disabled="@(!IsModified() || !IsValid())" class="btn btn-primary ms-2" type="submit">@Localizer["Save"]</button>
+        <button @onclick="ResetAsync" class="btn btn-secondary ms-2" type="submit">@Localizer["Cancel"]</button>
+    }
+</div>
+
+<div class="mb-4 mt-4">
+    <hr />
+</div>
+
+@if (Id != null)
+{
+    <OrderItemTable Added="ReloadAsync" OrderId="Id" @ref="_orderItems" OrderStatus="Status" />
+}

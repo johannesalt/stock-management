@@ -1,0 +1,437 @@
+﻿{
+  "$schema": "http://json-schema.org/draft-07/schema",
+  "title": "Orders",
+  "description": "Orders to import",
+  "definitions": {
+    "order": {
+      "description": "Order",
+      "properties": {
+        "customerName": {
+          "description": "Name of the customer.",
+          "oneOf": [
+            {
+              "const": "Snips",
+              "type": "string"
+            },
+            {
+              "const": "Zedalis",
+              "type": "string"
+            },
+            {
+              "const": "Zaphire",
+              "type": "string"
+            },
+            {
+              "const": "Extragen",
+              "type": "string"
+            },
+            {
+              "const": "Genekom",
+              "type": "string"
+            },
+            {
+              "const": "Hydrocom",
+              "type": "string"
+            },
+            {
+              "const": "Jumpstack",
+              "type": "string"
+            },
+            {
+              "const": "Gracker",
+              "type": "string"
+            },
+            {
+              "const": "Rodemco",
+              "type": "string"
+            },
+            {
+              "const": "Zentility",
+              "type": "string"
+            },
+            {
+              "const": "Earthplex",
+              "type": "string"
+            },
+            {
+              "const": "Comtrak",
+              "type": "string"
+            },
+            {
+              "const": "Isoplex",
+              "type": "string"
+            },
+            {
+              "const": "Panzent",
+              "type": "string"
+            },
+            {
+              "const": "Jasper",
+              "type": "string"
+            },
+            {
+              "const": "Olympix",
+              "type": "string"
+            },
+            {
+              "const": "Shadease",
+              "type": "string"
+            },
+            {
+              "const": "Cofine",
+              "type": "string"
+            },
+            {
+              "const": "Zilla",
+              "type": "string"
+            },
+            {
+              "const": "Globoil",
+              "type": "string"
+            },
+            {
+              "const": "Ronelon",
+              "type": "string"
+            },
+            {
+              "const": "Zentime",
+              "type": "string"
+            },
+            {
+              "const": "Infotrips",
+              "type": "string"
+            },
+            {
+              "const": "Interfind",
+              "type": "string"
+            },
+            {
+              "const": "Brainclip",
+              "type": "string"
+            },
+            {
+              "const": "Obliq",
+              "type": "string"
+            },
+            {
+              "const": "Eplosion",
+              "type": "string"
+            },
+            {
+              "const": "Decratex",
+              "type": "string"
+            },
+            {
+              "const": "Frolix",
+              "type": "string"
+            },
+            {
+              "const": "Rockabye",
+              "type": "string"
+            },
+            {
+              "const": "Mitroc",
+              "type": "string"
+            },
+            {
+              "const": "Nitracyr",
+              "type": "string"
+            },
+            {
+              "const": "Kage",
+              "type": "string"
+            },
+            {
+              "const": "Zomboid",
+              "type": "string"
+            },
+            {
+              "const": "Uplinx",
+              "type": "string"
+            },
+            {
+              "const": "Parleynet",
+              "type": "string"
+            },
+            {
+              "const": "Podunk",
+              "type": "string"
+            },
+            {
+              "const": "Sonique",
+              "type": "string"
+            },
+            {
+              "const": "Virva",
+              "type": "string"
+            },
+            {
+              "const": "Accusage",
+              "type": "string"
+            },
+            {
+              "const": "Quizka",
+              "type": "string"
+            },
+            {
+              "const": "Isonus",
+              "type": "string"
+            },
+            {
+              "const": "Kidgrease",
+              "type": "string"
+            },
+            {
+              "const": "Geekology",
+              "type": "string"
+            },
+            {
+              "const": "Springbee",
+              "type": "string"
+            },
+            {
+              "const": "Xixan",
+              "type": "string"
+            },
+            { "type": "string" }
+          ],
+          "maxLength": 256,
+          "type": "string"
+        },
+        "completeDeliveryRequired": {
+          "default": false,
+          "description": "A value indicating whether complete delivery is required.",
+          "type": "boolean"
+        },
+        "items": {
+          "description": "Order items",
+          "items": [
+            { "$ref": "#/definitions/orderItem" }
+          ],
+          "minItems": 1,
+          "type": "array"
+        },
+        "priority": {
+          "enum": [ "Low", "Normal", "High" ],
+          "description": "Priority of the order.",
+          "type": "string"
+        }
+      },
+      "required": [ "customerName", "items", "priority" ],
+      "title": "Order",
+      "type": "object"
+    },
+    "orderItem": {
+      "description": "Order item",
+      "properties": {
+        "itemNumber": {
+          "description": "The item number.",
+          "minimum": 1,
+          "type": "integer"
+        },
+        "materialName": {
+          "description": "Name of the material.",
+          "oneOf": [
+            {
+              "const": "Allgemeiner Baustahl",
+              "type": "string"
+            },
+            {
+              "const": "Aluminium (unlegiert, niedrig legiert)",
+              "type": "string"
+            },
+            {
+              "const": "Aluminiumlegierungen < 0,5% Si",
+              "type": "string"
+            },
+            {
+              "const": "Aluminiumlegierungen > 15% Si",
+              "type": "string"
+            },
+            {
+              "const": "Aluminiumlegierungen 0,5-10% Si",
+              "type": "string"
+            },
+            {
+              "const": "Aluminiumlegierungen 10-15% Si",
+              "type": "string"
+            },
+            {
+              "const": "Automatenstahl",
+              "type": "string"
+            },
+            {
+              "const": "Duroplaste",
+              "type": "string"
+            },
+            {
+              "const": "Einsatzstahl, legiert",
+              "type": "string"
+            },
+            {
+              "const": "Einsatzstahl, unlegiert",
+              "type": "string"
+            },
+            {
+              "const": "Faserverst",
+              "type": "string"
+            },
+            {
+              "const": "Federstahl",
+              "type": "string"
+            },
+            {
+              "const": "Graphit",
+              "type": "string"
+            },
+            {
+              "const": "Grauguss mit Kugelgraphit",
+              "type": "string"
+            },
+            {
+              "const": "Grauguss mit Lamellengraphit",
+              "type": "string"
+            },
+            {
+              "const": "Hitzebest",
+              "type": "string"
+            },
+            {
+              "const": "Hochwarmfeste Legierungen",
+              "type": "string"
+            },
+            {
+              "const": "Kobalt-Chromlegierungen",
+              "type": "string"
+            },
+            {
+              "const": "Kupfer (unlegiert, niedrig legiert)",
+              "type": "string"
+            },
+            {
+              "const": "Kupfer-Knetlegierungen",
+              "type": "string"
+            },
+            {
+              "const": "Kupfer-Sonderlegierungen",
+              "type": "string"
+            },
+            {
+              "const": "Magnesium und Magnesiumlegierungen",
+              "type": "string"
+            },
+            {
+              "const": "Messing kurzspanend, Bronze, Rotguss",
+              "type": "string"
+            },
+            {
+              "const": "Messing langspanend",
+              "type": "string"
+            },
+            {
+              "const": "Molybd",
+              "type": "string"
+            },
+            {
+              "const": "Nichtrostender Stahl, austenitisch",
+              "type": "string"
+            },
+            {
+              "const": "Nichtrostender Stahl, austenitisch / ferritisch",
+              "type": "string"
+            },
+            {
+              "const": "Nichtrostender Stahl, ferritisch",
+              "type": "string"
+            },
+            {
+              "const": "Nichtrostender Stahl, ferritisch / martensitisch",
+              "type": "string"
+            },
+            {
+              "const": "Nichtrostender Stahl, martensitisch",
+              "type": "string"
+            },
+            {
+              "const": "Nickel-Kobalt-Chromlegierungen",
+              "type": "string"
+            },
+            {
+              "const": "Nickel-Molybd",
+              "type": "string"
+            },
+            {
+              "const": "Nickellegierungen",
+              "type": "string"
+            },
+            {
+              "const": "Nitrierstahl",
+              "type": "string"
+            },
+            {
+              "const": "Reinnickel",
+              "type": "string"
+            },
+            {
+              "const": "Reintitan",
+              "type": "string"
+            },
+            {
+              "const": "Schnellarbeitsstahl",
+              "type": "string"
+            },
+            {
+              "const": "Stahlguss",
+              "type": "string"
+            },
+            {
+              "const": "Stahlguss, rostfrei geschwefelt",
+              "type": "string"
+            },
+            {
+              "const": "Temperguss, schwarz",
+              "type": "string"
+            },
+            {
+              "const": "Temperguss, weiß",
+              "type": "string"
+            },
+            {
+              "const": "Thermoplaste",
+              "type": "string"
+            },
+            {
+              "const": "Titanlegierungen",
+              "type": "string"
+            },
+            {
+              "const": "Werkzeugstahl",
+              "type": "string"
+            },
+            {
+              "const": "Wolfram",
+              "type": "string"
+            },
+            {
+              "const": "Wolframlegierungen",
+              "type": "string"
+            },
+            { "type": "string" }
+          ],
+          "maxLength": 256,
+          "type": "string"
+        },
+        "quantity": {
+          "description": "The order quantity.",
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [ "itemNumber", "materialName", "quantity" ],
+      "title": "Order item",
+      "type": "object"
+    }
+  },
+  "items": { "$ref": "#/definitions/order" },
+  "type": "array"
+}

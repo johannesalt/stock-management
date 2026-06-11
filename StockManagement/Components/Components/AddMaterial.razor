@@ -1,0 +1,24 @@
+﻿@rendermode InteractiveServer
+@using Microsoft.Extensions.Localization
+@using StockManagement.Resources
+@inject IStringLocalizer<Strings> Localizer
+@inherits Editor
+
+<tr class="align-middle">
+    <td></td>
+    <td>
+        <input @bind="Name" @bind:event="oninput" class="form-control @GetFieldCssClass(() => Name)" id="name" maxlength="256" placeholder="@Localizer["MaterialName"]" required />
+        @foreach (string validationMessage in GetValidationMessages(() => Name))
+        {
+            <div class="invalid-feedback">@validationMessage</div>
+        }
+    </td>
+    <td class="text-end">
+        <button @onclick="SaveAsync" class="btn" disabled="@(!IsModified() || !IsValid())" type="button">
+            <span class="bi bi-check"></span>
+        </button>
+        <button @onclick="DiscardAsync" class="btn" disabled="@(!IsModified())" type="button">
+            <span class="bi bi-x"></span>
+        </button>
+    </td>
+</tr>

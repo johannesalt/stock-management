@@ -1,0 +1,21 @@
+﻿<div class="pt-2 pb-2">
+    <nav aria-label="Pagination">
+        <ul class="pagination justify-content-end">
+            @foreach (int? pageNumber in Displayed)
+            {
+                if (pageNumber == null)
+                {
+                    <li class="page-item disabled">
+                        <span class="page-link">...</span>
+                    </li>
+                }
+                else
+                {
+                    <li class="page-item @(pageNumber == Page ? "active" : "")">
+                        <button @onclick="async () => await GoToPageAsync(pageNumber)" class="page-link" type="button">@pageNumber</button>
+                    </li>
+                }
+            }
+        </ul>
+    </nav>
+</div>

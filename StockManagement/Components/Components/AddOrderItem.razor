@@ -1,0 +1,35 @@
+﻿@rendermode InteractiveServer
+@using Microsoft.Extensions.Localization;
+@using StockManagement.Resources;
+@inject IStringLocalizer<Strings> Localizer
+@inherits Editor
+
+<tr class="align-middle">
+    <td>
+        <input @bind="ItemNumber" @bind:event="oninput" class="form-control text-end @GetFieldCssClass(() => ItemNumber)" min="0" placeholder="@Localizer["ItemNumber"]" type="number" />
+    </td>
+    <td></td>
+    <td>
+        <select @bind="MaterialId" class="form-select @GetFieldCssClass(() => MaterialId)" placeholder="@Localizer["Material"]">
+            <option></option>
+            @foreach (Data.Models.Material material in Materials)
+            {
+                <option value="@material.Id">@material.Name</option>
+            }
+        </select>
+    </td>
+    <td>
+        <input @bind="Quantity" @bind:event="oninput" class="form-control text-end @GetFieldCssClass(() => Quantity)" min="0" placeholder="@Localizer["Quantity"]" type="number" />
+    </td>
+    <td></td>
+    <td>
+        <div class="align-items-center d-flex justify-content-center">
+            <button @onclick="AddAsync" class="btn" disabled="@(!IsModified() || !IsValid())" type="button">
+                <span class="bi bi-check"></span>
+            </button>
+            <button @onclick="Reset" class="btn" disabled="@(!IsModified())" type="button">
+                <span class="bi bi-x"></span>
+            </button>
+        </div>
+    </td>
+</tr>

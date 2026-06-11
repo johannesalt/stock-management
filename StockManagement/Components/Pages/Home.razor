@@ -1,0 +1,159 @@
+﻿@page "/"
+@rendermode InteractiveServer
+@using Microsoft.Extensions.Localization
+@using StockManagement.Resources
+@inject IStringLocalizer<Strings> Localizer
+
+<PageTitle>@Localizer["Home"]</PageTitle>
+
+<div class="align-items-center d-flex justify-content-center" style="height: 80vh">
+
+    <svg xmlns="http://www.w3.org/2000/svg"
+         xmlns:xlink="http://www.w3.org/1999/xlink"
+         class="m-2"
+         version="1.1"
+         height="481"
+         width="521"
+         viewBox="0 0 521 481">
+
+        <g style="transform: translateX(40px)">
+            <path d="M 120 240 L 171.76 240"
+                fill="none"
+                stroke="#000000"
+                stroke-width="2"
+                stroke-miterlimit="10" />
+            <path d="M 177.76 240 L 169.76 244 L 171.76 240 L 169.76 236 Z"
+                fill="#000000"
+                stroke="#000000"
+                stroke-width="2"
+                stroke-miterlimit="10" />
+        </g>
+
+        <foreignObject x="0" y="180" height="120" width="160">
+            <button @onclick="NavigateToOrders" class="card bg-secondary h-100 p-0 w-100" type="button">
+                <div class="card-header text-center text-white">
+                    <span class="bi bi-file-earmark-spreadsheet fs-3"></span>
+                </div>
+                <div class="card-body text-center text-white">
+                    <span>@Localizer["Orders"]</span>
+                </div>
+            </button>
+        </foreignObject>
+
+        <g style="transform: translateX(40px)">
+            <path d="M 260 240 L 311.76 240"
+                fill="none"
+                stroke="#000000"
+                stroke-width="2"
+                stroke-miterlimit="10" />
+            <path d="M 317.76 240 L 309.76 244 L 311.76 240 L 309.76 236 Z"
+                fill="#000000"
+                stroke="#000000"
+                stroke-width="2"
+                stroke-miterlimit="10" />
+        </g>
+        
+        <foreignObject x="220" y="200" height="80" width="80">
+            <div class="align-items-center d-flex fs-1 h-100 justify-content-center w-100">
+                <span class="bi bi-boxes text-seconardy" style="font-size: 60px"></span>
+            </div>
+        </foreignObject>
+
+        <foreignObject x="360" y="180" height="120" width="160">
+            <div class="card h-100 p-0 w-100 bg-success">
+                <div class="card-header text-center text-white">
+                    <span class="bi bi-truck fs-3"></span>
+                </div>
+                <div class="card-body text-center text-white">
+                    <span>@Localizer["Delivery"]</span>
+                </div>
+            </div>
+        </foreignObject>
+
+        <g style="transform: translateX(40px)">
+            <path d="M 220 360 L 220 288.24"
+                fill="none"
+                stroke="#000000"
+                stroke-width="2"
+                stroke-miterlimit="10" />
+            <path d="M 220 282.24 L 224 290.24 L 220 288.24 L 216 290.24 Z"
+                fill="#000000"
+                stroke="#000000"
+                stroke-width="2"
+                stroke-miterlimit="10" />
+        </g>
+
+        <foreignObject x="180" y="360" height="120" width="160">
+            <button @onclick="NavigateToStockManagement" class="card bg-secondary h-100 p-0 w-100" type="button">
+                <div class="card-header text-center text-white">
+                    <span class="bi bi-bookshelf fs-3"></span>
+                </div>
+                <div class="card-body text-center text-white">
+                    <span>@Localizer["StockManagement"]</span>
+                </div>
+            </button>
+        </foreignObject>
+
+        <g style="transform: translateX(20px)">
+            <path d="M 60 120 L 60 171.76"
+                fill="none"
+                stroke="#000000"
+                stroke-width="2"
+                stroke-miterlimit="10"
+                stroke-dasharray="6 6" />
+            <path d="M 60 177.76 L 56 169.76 L 60 171.76 L 64 169.76 Z"
+                fill="#000000"
+                stroke="#000000"
+                stroke-width="2"
+                stroke-miterlimit="10" />
+        </g>
+
+        <foreignObject x="0" y="0" height="120" width="160">
+            <button @onclick="NavigateToCustomers" class="btn card h-100 p-0 w-100" type="button">
+                <div class="card-header text-center">
+                    <span class="bi bi-person fs-3"></span>
+                </div>
+                <div class="card-body text-center">
+                    <span>@Localizer["Customers"]</span>
+                </div>
+            </button>
+        </foreignObject>
+
+        <g style="transform: translateX(20px)">
+            <path d="M 60 360 L 60 308.24"
+                fill="none"
+                stroke="#000000"
+                stroke-width="2"
+                stroke-miterlimit="10"
+                stroke-dasharray="6 6" />
+            <path d="M 60 302.24 L 64 310.24 L 60 308.24 L 56 310.24 Z"
+                fill="#000000"
+                stroke="#000000"
+                stroke-width="2"
+                stroke-miterlimit="10" />
+        </g>
+
+        <foreignObject x="0" y="360" height="120" width="160">
+            <button @onclick="NavigateToMaterials" class="card btn h-100 p-0 w-100" type="button">
+                <div class="card-header text-center">
+                    <span class="bi bi-tools fs-3"></span>
+                </div>
+                <div class="card-body text-center">
+                    <span>@Localizer["Materials"]</span>
+                </div>
+            </button>
+        </foreignObject>
+
+        <foreignObject x="360" y="0" height="120" width="160">
+            <button @onclick="NavigateToLogs" class="btn card h-100 p-0 w-100" typeof="button">
+                <div class="card-header text-center">
+                    <span class="bi bi-journal fs-3"></span>
+                </div>
+                <div class="card-body text-center">
+                    <span>@Localizer["AuditLog"]</span>
+                </div>
+            </button>
+        </foreignObject>
+    </svg>
+
+</div>

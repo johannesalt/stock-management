@@ -1,0 +1,87 @@
+﻿@using Microsoft.Extensions.Localization;
+@using System.Globalization;
+@using StockManagement.Resources;
+@using StockManagement.Data.Models;
+@inject IStringLocalizer<Strings> Localizer
+@inherits Editor
+
+<div class="col mb-4">
+    <div class="card text-bg-primary h-100">
+        <div class="align-items-center card-header d-flex justify-content-center">
+            <h5 class="card-title flex-fill mb-0">Box @Id</h5>
+            @if (Locked)
+            {
+                <span class="bi bi-lock-fill"></span>
+            }
+            else
+            {
+                <span class="bi bi-unlock"></span>
+            }
+        </div>
+        
+        @if (EditMode)
+        {
+            <div class="card-body">
+                <div class="mb-3">
+                    <label class="form-label" for="material">@Localizer["Material"]</label>
+                    <select @bind="MaterialId" class="form-select @GetFieldCssClass(() => MaterialId)" id="material" disabled="@(Item?.MaterialId != null)">
+                        <option></option>
+                        @foreach (KeyValuePair<int, Material> material in Materials)
+                        {
+                            <option value="@material.Key">@material.Value.Name</option>
+                        }
+                    </select>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label" for="quantity">@Localizer["Quantity"]</label>
+                    <input @bind="Quantity" @bind:event="oninput" class="form-control text-end @GetFieldCssClass(() => Quantity)" id="quantity" type="number" />
+                </div>
+                <div class="form-check">
+                    <label class="form-check-label" for="locked">@Localizer["Locked"]</label>
+                    <input @bind="Locked" class="form-check-input" id="locked" type="checkbox">
+                </div>
+            </div>
+            <div class="align-items-center card-footer d-flex justify-content-end">
+                <button @onclick="SaveAsync" class="btn ms-1" disabled="@(!IsModified() || !IsValid())" type="button">
+                    <span class="bi bi-check"></span>
+                </button>
+                <button @onclick="DiscardAsync" class="btn ms-1" type="button">
+                    <span class="bi bi-x"></span>
+                </button>
+            </div>
+        }
+        else
+        {
+            <div class="align-items-center card-body d-flex justify-content-center">
+                @if (MaterialId == null)
+                {
+                    <div class="flex-fill fst-italic text-secondary">Leer</div>
+                }
+                else
+                {
+                    <div class="flex-fill overflow-hidden">@GetMaterialName(MaterialId)</div>
+                }
+
+                <button @onclick="Edit" class="btn" type="button">
+                    <span class="bi bi-pencil"></span>
+                </button>
+            </div>
+            <div class="card-footer">
+                <div class="progress" role="progressbar" aria-valuenow="@AvailableInPercent" aria-valuemin="0" aria-valuemax="100">
+                    @if (AvailableInPercent < 25)
+                    {
+                        <div class="progress-bar progress-bar-animated progress-bar-striped bg-danger" style="width: @AvailableInPercent.ToString(CultureInfo.InvariantCulture)%"></div>
+                    }
+                    else if (AvailableInPercent < 60)
+                    {
+                        <div class="progress-bar progress-bar-animated progress-bar-striped bg-warning" style="width: @AvailableInPercent.ToString(CultureInfo.InvariantCulture)%"></div>
+                    }
+                    else
+                    {
+                        <div class="progress-bar progress-bar-animated progress-bar-striped" style="width: @AvailableInPercent.ToString(CultureInfo.InvariantCulture)%"></div>
+                    }
+                </div>
+            </div>
+        }
+    </div>
+</div>

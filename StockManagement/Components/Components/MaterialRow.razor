@@ -1,0 +1,36 @@
+﻿@rendermode InteractiveServer
+@using Microsoft.Extensions.Localization
+@using StockManagement.Resources
+@inject IStringLocalizer<Strings> Localizer
+@inherits Editor
+
+<tr class="align-middle">
+    <td class="text-end">@Id</td>
+    <td>
+        @if (EditMode)
+        {
+            <input @bind="Name" @bind:event="oninput" class="form-control @GetFieldCssClass(() => Name)" id="name" maxlength="256" placeholder="@Localizer["MaterialName"]" required />
+        }
+        else
+        {
+            @Name
+        }
+    </td>
+    <td class="text-end">
+        @if (EditMode)
+        {
+            <button @onclick="SaveAsync" class="btn" disabled="@(!IsModified() || !IsValid())" type="button">
+                <span class="bi bi-check"></span>
+            </button>
+            <button @onclick="DiscardAsync" class="btn" type="button">
+                <span class="bi bi-x"></span>
+            </button>
+        }
+        else
+        {
+            <button @onclick="Edit" class="btn" type="button">
+                <span class="bi bi-pencil"></span>
+            </button>
+        }
+    </td>
+</tr>

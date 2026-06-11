@@ -1,0 +1,35 @@
+﻿@rendermode InteractiveAuto
+@using Microsoft.Extensions.Localization
+@using StockManagement.Resources
+@using StockManagement.Data.Models;
+@inherits BaseComponent
+@inject IStringLocalizer<Strings> Localizer
+
+<div class="table-responsive">
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>@Localizer["ItemNumber"]</th>
+                <th>@Localizer["CreatedOn"]</th>
+                <th>@Localizer["Material"]</th>
+                <th>@Localizer["Quantity"]</th>
+                <th>@Localizer["Status"]</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (OrderItem item in Items)
+            {
+                <OrderItemRow Item="item" Materials="Materials" OrderStatus="OrderStatus" />
+            }
+
+            @if (!IsCanceled() && !IsCompleted())
+            {
+                <AddOrderItem Added="async () => await Added.InvokeAsync()" Materials="Materials" OrderId="OrderId" />
+            }
+        </tbody>
+    </table>
+</div>
+
+
+<Pagination GoToPage="GoToPageAsync" Pages="Pages" />
